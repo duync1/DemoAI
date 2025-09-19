@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm - SmartPhone Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="products.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>SmartPhone Store</span>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" placeholder="Tìm kiếm điện thoại..." class="search-input" id="searchInput">
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+                        <li><a href="products.html" class="nav-link active">Sản phẩm</a></li>
+                        <li><a href="#about" class="nav-link">Về chúng tôi</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- User Actions -->
+                <div class="user-actions">
+                    <button class="user-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Page Content -->
+    <main class="products-page">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Tất cả sản phẩm</h1>
+                <p>Khám phá bộ sưu tập điện thoại thông minh đa dạng</p>
+            </div>
+
+            <div class="products-layout">
+                <!-- Fixed left sidebar filters -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <div class="filter-card">
+                        <h3>Danh mục</h3>
+                        <div class="category-boxes" id="categoryBoxes">
+                            <label class="category-option">
+                                <input type="checkbox" value="iPhone" class="category-checkbox">
+                                <span>iPhone</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" value="Samsung" class="category-checkbox">
+                                <span>Samsung</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" value="Xiaomi" class="category-checkbox">
+                                <span>Xiaomi</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" value="OnePlus" class="category-checkbox">
+                                <span>OnePlus</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="checkbox" value="Google" class="category-checkbox">
+                                <span>Google Pixel</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-card">
+                        <h3>Mức giá</h3>
+                        <select id="priceFilter" class="filter-select" aria-label="Lọc theo giá">
+                            <option value="">Tất cả mức giá</option>
+                            <option value="0-10000000">Dưới 10 triệu</option>
+                            <option value="10000000-15000000">10 - 15 triệu</option>
+                            <option value="15000000-20000000">15 - 20 triệu</option>
+                            <option value="20000000-25000000">20 - 25 triệu</option>
+                            <option value="25000000-999999999">Trên 25 triệu</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-card">
+                        <h3>Sắp xếp</h3>
+                        <select id="sortFilter" class="filter-select" aria-label="Sắp xếp">
+                            <option value="name-asc">Tên A-Z</option>
+                            <option value="name-desc">Tên Z-A</option>
+                            <option value="price-asc">Giá thấp đến cao</option>
+                            <option value="price-desc">Giá cao đến thấp</option>
+                        </select>
+                    </div>
+
+                    <button class="clear-filters-btn" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Xóa bộ lọc
+                    </button>
+                </aside>
+
+                <!-- Right content -->
+                <section class="products-content">
+                    <div class="search-info">
+                        <span id="resultsCount">Hiển thị 12 sản phẩm</span>
+                    </div>
+                    <div class="products-grid" id="productsGrid"></div>
+                    <div class="load-more-section">
+                        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreProducts()">
+                            <i class="fas fa-plus"></i> Xem thêm sản phẩm
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>SmartPhone Store</span>
+                    </div>
+                    <p>Chuyên cung cấp các sản phẩm điện thoại thông minh chính hãng với giá cả hợp lý và dịch vụ uy tín.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="products.html">Sản phẩm</a></li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Danh mục sản phẩm</h3>
+                    <ul>
+                        <li><a href="products.html?category=iPhone">iPhone</a></li>
+                        <li><a href="products.html?category=Samsung">Samsung</a></li>
+                        <li><a href="products.html?category=Xiaomi">Xiaomi</a></li>
+                        <li><a href="products.html?category=OnePlus">OnePlus</a></li>
+                        <li><a href="products.html?category=Google">Google Pixel</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Thông tin liên hệ</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận XYZ, TP.HCM</p>
+                        <p><i class="fas fa-phone"></i> 0123 456 789</p>
+                        <p><i class="fas fa-envelope"></i> info@smartphonestore.com</p>
+                        <p><i class="fas fa-clock"></i> 8:00 - 22:00 (T2-CN)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 SmartPhone Store. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Giỏ hàng</h3>
+            <button class="cart-close" id="cartClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-drawer-content" id="cartContent">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-drawer-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span id="cartTotal">0 VNĐ</span>
+            </div>
+            <div class="cart-actions">
+                <button class="cart-checkout" id="cartCheckout">Thanh toán</button>
+                <button class="cart-clear" id="cartClear">Xóa tất cả</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>
